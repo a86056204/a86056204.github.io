@@ -1,0 +1,4 @@
+# AdMob: replace the example line below with the line AdMob gives you, and remove the "#".
+# This file must open at the root of your developer website: https://your-domain/app-ads.txt
+# Guide: docs/ANDROID-ADMOB.md
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

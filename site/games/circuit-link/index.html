@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Circuit Link</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hud">
+    <div class="stat"><span data-text="level"></span><b id="level">1</b></div>
+    <div class="stat"><span data-text="turns"></span><b id="turns">0</b></div>
+    <button id="reset" type="button" data-text="reset"></button>
+  </header>
+  <main>
+    <canvas id="board" tabindex="0"></canvas>
+    <section class="panel" id="panel" hidden>
+      <h1 id="panelTitle"></h1>
+      <p id="panelText"></p>
+      <button class="primary" id="next" type="button" data-text="next"></button>
+    </section>
+  </main>
+  <button class="offer" id="ad" type="button" hidden></button>
+  <p class="hint" data-text="hint"></p>
+  <script src="utr-sdk.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

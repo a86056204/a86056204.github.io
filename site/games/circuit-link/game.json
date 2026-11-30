@@ -1,0 +1,38 @@
+{
+  "title": {
+    "en": "Circuit Link",
+    "ar": "وصلة الدائرة"
+  },
+  "tagline": {
+    "en": "Turn the wires until every lamp lights up.",
+    "ar": "أدر الأسلاك حتى تضيء كل المصابيح."
+  },
+  "description": {
+    "en": "A calm wiring puzzle. Each tile holds a piece of wire, and the power source sits in the middle. Turn the tiles to connect everything. Boards grow from 3×3 to 8×8, and your progress is saved.",
+    "ar": "لغز توصيل هادئ. كل قطعة تحمل جزءًا من سلك، ومصدر الطاقة في المنتصف. أدر القطع لتوصل كل شيء. تكبر اللوحات من ٣×٣ إلى ٨×٨، ويُحفظ تقدمك."
+  },
+  "genre": {
+    "en": "Puzzle",
+    "ar": "ألغاز"
+  },
+  "controls": {
+    "en": "Click or tap a tile to turn it. Right-click or Shift turns it back. Keyboard: arrows and Space.",
+    "ar": "اضغط على القطعة لتدويرها. الزر الأيمن أو Shift يديرها للخلف. لوحة المفاتيح: الأسهم والمسافة."
+  },
+  "scoreLabel": {
+    "en": "Best level",
+    "ar": "أعلى مستوى"
+  },
+  "accent": "#d4ff3a",
+  "order": 1,
+  "featured": true,
+  "whatsNew": {
+    "en": "First release.",
+    "ar": "الإصدار الأول."
+  },
+  "version": "1.0.0",
+  "released": "2026-11-27",
+  "entry": "index.html",
+  "cover": "cover.svg",
+  "status": "available"
+}

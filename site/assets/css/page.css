@@ -1,0 +1,18 @@
+/* Text pages: privacy policy and terms. */
+@font-face { font-family: Oxanium; font-weight: 800; font-display: swap; src: url('../fonts/oxanium-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: Kufam; font-weight: 800; font-display: swap; src: url('../fonts/kufam-arabic-800-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Readex Pro'; font-weight: 400; font-display: swap; src: url('../fonts/readex-pro-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Readex Pro'; font-weight: 400; font-display: swap; src: url('../fonts/readex-pro-arabic-400-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0d0a2b; color: #f1f0ff; font: 400 1rem/1.75 'Readex Pro', system-ui, sans-serif; }
+main { width: min(720px, 100%); margin: 0 auto; padding: 28px 20px 72px; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 2px solid #251e63; }
+header img { height: 34px; display: block; }
+a { color: #38e8ff; }
+h1 { margin: 32px 0 4px; font: 800 2rem/1.35 Oxanium, Kufam, system-ui, sans-serif; }
+h2 { margin: 28px 0 6px; font-size: 1.1rem; }
+p, ul { margin: 0 0 12px; }
+.date { color: #ada7dd; font-size: 0.9rem; }
+article + article { margin-top: 48px; padding-top: 16px; border-top: 2px solid #251e63; }
+.fill { color: #d4ff3a; }

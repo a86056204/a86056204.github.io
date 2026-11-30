@@ -1,0 +1,37 @@
+{
+  "title": {
+    "en": "Core Guard",
+    "ar": "حارس النواة"
+  },
+  "tagline": {
+    "en": "Aim the shield. Match the color. Keep the core alive.",
+    "ar": "وجّه الدرع، طابق اللون، واحمِ النواة."
+  },
+  "description": {
+    "en": "Particles rush at your core from every side. Swing the shield into their path and switch it between blue and pink: it only stops its own color. Three hits and the core goes dark.",
+    "ar": "تندفع الجسيمات نحو النواة من كل اتجاه. حرّك الدرع في طريقها وبدّله بين الأزرق والوردي، فهو لا يصد إلا لونه. ثلاث إصابات وتنطفئ النواة."
+  },
+  "genre": {
+    "en": "Arcade",
+    "ar": "أركيد"
+  },
+  "controls": {
+    "en": "Move the mouse or drag to aim. Click, tap or Space switches color. Arrows or A and D also aim.",
+    "ar": "حرّك الفأرة أو اسحب للتوجيه. انقر أو اضغط أو استخدم المسافة لتبديل اللون. الأسهم أو A وD للتوجيه أيضًا."
+  },
+  "scoreLabel": {
+    "en": "Most blocked",
+    "ar": "أكبر عدد صددته"
+  },
+  "accent": "#38e8ff",
+  "order": 3,
+  "whatsNew": {
+    "en": "First release.",
+    "ar": "الإصدار الأول."
+  },
+  "version": "1.0.0",
+  "released": "2026-11-27",
+  "entry": "index.html",
+  "cover": "cover.svg",
+  "status": "available"
+}
