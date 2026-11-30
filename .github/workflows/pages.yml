@@ -1,3 +1,5 @@
+# Publishes the "site" folder to GitHub Pages every time you push to the main branch.
+# One-time setup: repository Settings > Pages > Source > "GitHub Actions".
 name: Publish to GitHub Pages
 
 on:
@@ -15,11 +17,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -32,6 +31,24 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+          # Keeps hidden folders such as .well-known.
           include-hidden-files: true
-      - id: deployment
+
+  # A separate job, plus one more try: has been reported to help with
+  # "No artifacts named github-pages".
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.first.outputs.page_url || steps.second.outputs.page_url }}
+    steps:
+      - id: first
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Wait before trying once more
+        if: steps.first.outcome == 'failure'
+        run: sleep 90
+      - id: second
+        if: steps.first.outcome == 'failure'
         uses: actions/deploy-pages@v5
