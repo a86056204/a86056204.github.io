@@ -1,0 +1,137 @@
+plugins {
+    id 'com.android.application'
+}
+
+// ---- Your settings (android/utr.properties) --------------------------------
+
+def settings = new Properties()
+rootProject.file('utr.properties').withReader('UTF-8') { settings.load(it) }
+def setting = { String name -> (settings.getProperty(name) ?: '').trim() }
+def flag = { String name -> setting(name).toLowerCase() != 'false' }
+
+// Google's public test IDs.
+def TEST_APP_ID = 'ca-app-pub-3940256099942544~3347511713'
+def TEST_REWARDED_ID = 'ca-app-pub-3940256099942544/5224354917'
+
+def appId = setting('admobAppId')
+def rewardedId = setting('rewardedAdUnitId')
+def siteUrl = setting('siteUrl')
+if (siteUrl) {
+    if (!(siteUrl ==~ /https:\/\/[A-Za-z0-9.-]+(:\d+)?(\/[^?#\s"\\]*)?/)) {
+        throw new GradleException('utr.properties: siteUrl must be an https address without ? or #')
+    }
+    if (!siteUrl.endsWith('/')) siteUrl += '/'
+}
+
+android {
+    namespace 'com.utrgames.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId setting('applicationId') ?: 'com.utrgames.app'
+        minSdk 24
+        targetSdk 36
+        versionCode(setting('versionCode') as int)
+        versionName setting('versionName')
+        buildConfigField 'String', 'SITE_URL', "\"${siteUrl}\""
+        buildConfigField 'boolean', 'AGE_SCREEN', "${flag('ageScreen')}"
+        buildConfigField 'boolean', 'ADS_FOR_CHILDREN', "${flag('adsForChildren')}"
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            def keystore = System.getenv('UTR_KEYSTORE')
+            if (keystore) {
+                storeFile rootProject.file(keystore)
+                storePassword System.getenv('UTR_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('UTR_KEY_ALIAS')
+                keyPassword System.getenv('UTR_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            // Always test ads: tapping your own live ads can get an AdMob account closed.
+            manifestPlaceholders = [admobAppId: appId ?: TEST_APP_ID]
+            buildConfigField 'String', 'REWARDED_AD_UNIT', "\"${TEST_REWARDED_ID}\""
+        }
+        release {
+            manifestPlaceholders = [admobAppId: appId ?: TEST_APP_ID]
+            buildConfigField 'String', 'REWARDED_AD_UNIT', "\"${rewardedId ?: TEST_REWARDED_ID}\""
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (System.getenv('UTR_KEYSTORE')) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// A release with missing or test IDs would earn nothing, so stop early and say why.
+tasks.configureEach { task ->
+    if (task.name == 'preReleaseBuild') {
+        task.doFirst {
+            def valid = appId ==~ /ca-app-pub-\d{16}~\d{10}/ && rewardedId ==~ /ca-app-pub-\d{16}\/\d{10}/
+            if (!valid || appId == TEST_APP_ID || rewardedId == TEST_REWARDED_ID) {
+                throw new GradleException('Put your own AdMob app ID and rewarded ad unit ID in android/utr.properties before making a release build.')
+            }
+        }
+    }
+}
+
+// ---- The games packed inside the app (only when siteUrl is empty) -----------
+
+abstract class CopySite extends DefaultTask {
+    @InputFiles
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getSite()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @javax.inject.Inject
+    abstract FileSystemOperations getFiles()
+
+    @TaskAction
+    void copy() {
+        files.sync {
+            into outputDir.get().dir('site')
+            from site
+        }
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def copy = tasks.register("copySite${variant.name.capitalize()}", CopySite) { task ->
+            if (!siteUrl) {
+                // Web-only extras the app never opens stay out.
+                task.site.from(fileTree(rootProject.file('../site')) {
+                    exclude 'assets/img/**', 'robots.txt', 'sitemap.xml', '_headers', 'app-ads.txt'
+                })
+            }
+        }
+        variant.sources.assets.addGeneratedSourceDirectory(copy, { it.outputDir })
+    }
+}
+
+dependencies {
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'androidx.core:core:1.16.0'
+    // Google Play services asks for a very old version, which fails the release checks.
+    implementation 'androidx.fragment:fragment:1.8.6'
+    implementation 'androidx.webkit:webkit:1.14.0'
+    // Google's AdMob SDK that is on Google Play's list of ad SDKs allowed for children.
+    implementation 'com.google.android.gms:play-services-ads:25.5.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+    testImplementation 'junit:junit:4.13.2'
+}

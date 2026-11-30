@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">UTR Games</string>
+    <string name="offline_title">No connection</string>
+    <string name="offline_text">Connect to the internet, then try again. Games you have downloaded will work offline.</string>
+    <string name="retry">Try again</string>
+</resources>

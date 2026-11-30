@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_title">لا يوجد اتصال</string>
+    <string name="offline_text">اتصل بالإنترنت ثم حاول مجددًا. الألعاب التي نزّلتها تعمل دون اتصال.</string>
+    <string name="retry">حاول مجددًا</string>
+</resources>

@@ -1,0 +1,9 @@
+# Netlify reads this file automatically when the project is connected from Git.
+[build]
+  publish = "site"
+  command = "node tools/build.mjs --site-url=\"$URL\""
+
+[build.environment]
+  NODE_VERSION = "24"
+  # The build needs no packages; this skips the test-only ones.
+  NPM_FLAGS = "--omit=dev"
