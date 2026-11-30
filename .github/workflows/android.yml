@@ -1,0 +1,56 @@
+# Builds the Android app. Run it from the Actions tab, or push a change to the app or the site.
+# Test app: download "utr-games-test-apk" from the finished run and open it on a phone.
+# Play Store bundle: add the four signing secrets first (docs/ANDROID-ADMOB.md).
+name: Android app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', 'site/**', '.github/workflows/android.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.UTR_KEYSTORE_BASE64 }}
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Build the game list (needed when the games are packed inside the app)
+        run: node tools/build.mjs
+        working-directory: .
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Test and build the test app
+        run: bash ./gradlew testDebugUnitTest assembleDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: utr-games-test-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+      - name: Build the signed Play Store bundle
+        if: env.KEYSTORE_BASE64 != ''
+        env:
+          UTR_KEYSTORE: ${{ runner.temp }}/upload.jks
+          UTR_KEYSTORE_PASSWORD: ${{ secrets.UTR_KEYSTORE_PASSWORD }}
+          UTR_KEY_ALIAS: ${{ secrets.UTR_KEY_ALIAS }}
+          UTR_KEY_PASSWORD: ${{ secrets.UTR_KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$UTR_KEYSTORE"
+          bash ./gradlew bundleRelease
+      - uses: actions/upload-artifact@v7
+        if: env.KEYSTORE_BASE64 != ''
+        with:
+          name: utr-games-play-bundle
+          path: android/app/build/outputs/bundle/release/*.aab
