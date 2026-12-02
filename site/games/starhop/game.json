@@ -1,0 +1,38 @@
+{
+  "title": {
+    "en": "Starhop",
+    "ar": "ستارهوب"
+  },
+  "tagline": {
+    "en": "Slingshot from planet to planet and climb faster than the void rises.",
+    "ar": "انطلق من كوكب إلى كوكب واصعد أسرع من الفراغ الذي يرتفع."
+  },
+  "description": {
+    "en": "Tap to let go of your planet and fly in a straight line to the next one. Catch its orbit, collect stardust to build shields, and keep your chain going. Rocks and the rising void end the run, so keep climbing. The game text is in English.",
+    "ar": "اضغط لتترك كوكبك وتطير في خط مستقيم نحو الكوكب التالي. التقط مداره، واجمع غبار النجوم لبناء الدروع، وحافظ على سلسلتك. الصخور والفراغ المرتفع ينهيان الجولة، فواصل الصعود. نص اللعبة بالإنجليزية."
+  },
+  "genre": {
+    "en": "Arcade",
+    "ar": "أركيد"
+  },
+  "controls": {
+    "en": "Tap or click anywhere, or press Space, to release. P or Esc pauses. M mutes.",
+    "ar": "اضغط في أي مكان أو انقر أو استخدم المسافة للإفلات. P أو Esc للإيقاف المؤقت. M لكتم الصوت."
+  },
+  "scoreLabel": {
+    "en": "Best score",
+    "ar": "أفضل نتيجة"
+  },
+  "accent": "#46e0c0",
+  "order": 0,
+  "featured": true,
+  "whatsNew": {
+    "en": "First release.",
+    "ar": "الإصدار الأول."
+  },
+  "version": "1.0.0",
+  "released": "2026-12-02",
+  "entry": "index.html",
+  "cover": "cover.svg",
+  "status": "available"
+}
