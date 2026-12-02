@@ -1,0 +1,37 @@
+{
+  "title": {
+    "en": "Tower2048",
+    "ar": "برج 2048"
+  },
+  "tagline": {
+    "en": "Merge tiles. Power your turrets. Hold the core.",
+    "ar": "ادمج المربعات، وقوِّ أبراجك، واحمِ النواة."
+  },
+  "description": {
+    "en": "Slide the grid to merge tiles into stronger, faster turrets, then fire to defend your core from waves of enemies. Defeated enemies drop power-ups, and daily missions and a streak give you a reason to come back. Don't let the core run out of health, and don't let the grid lock up. The game text is in English.",
+    "ar": "حرّك الشبكة لدمج المربعات في أبراج أقوى وأسرع، ثم أطلق النار لتحمي النواة من موجات الأعداء. يُسقط الأعداء المهزومون تعزيزات، وتمنحك المهام اليومية وسلسلة الأيام سببًا للعودة. لا تدع النواة تفقد صحتها، ولا تترك الشبكة تنغلق. نص اللعبة بالإنجليزية."
+  },
+  "genre": {
+    "en": "Puzzle defense",
+    "ar": "ألغاز ودفاع"
+  },
+  "controls": {
+    "en": "Phone: swipe to slide the grid and use the on-screen Fire, Bomb and Pause buttons. Keyboard: arrow keys or WASD slide, Space fires (hold to keep firing), B detonates a stored bomb, P pauses, M mutes.",
+    "ar": "الهاتف: اسحب لتحريك الشبكة واستخدم أزرار النار والقنبلة والإيقاف على الشاشة. لوحة المفاتيح: الأسهم أو WASD للتحريك، والمسافة لإطلاق النار (اضغط باستمرار)، وB لتفجير قنبلة مخزّنة، وP للإيقاف المؤقت، وM لكتم الصوت."
+  },
+  "scoreLabel": {
+    "en": "Best score",
+    "ar": "أفضل نتيجة"
+  },
+  "accent": "#4be3ff",
+  "order": 0,
+  "whatsNew": {
+    "en": "First release.",
+    "ar": "الإصدار الأول."
+  },
+  "version": "1.0.0",
+  "released": "2026-12-02",
+  "entry": "index.html",
+  "status": "available",
+  "cover": "cover.webp"
+}
