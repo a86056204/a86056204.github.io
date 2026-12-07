@@ -27,12 +27,12 @@
   "order": 0,
   "featured": true,
   "whatsNew": {
-    "en": "First release.",
-    "ar": "الإصدار الأول."
+    "en": "New cover picture.",
+    "ar": "صورة غلاف جديدة."
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "released": "2026-12-02",
   "entry": "index.html",
-  "cover": "cover.svg",
+  "cover": "cover.webp",
   "status": "available"
 }

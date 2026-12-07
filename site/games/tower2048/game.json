@@ -1,7 +1,7 @@
 {
   "title": {
-    "en": "Tower2048",
-    "ar": "برج 2048"
+    "en": "Tilestorm",
+    "ar": "تايل ستورم"
   },
   "tagline": {
     "en": "Merge tiles. Power your turrets. Hold the core.",
@@ -26,10 +26,10 @@
   "accent": "#4be3ff",
   "order": 0,
   "whatsNew": {
-    "en": "First release.",
-    "ar": "الإصدار الأول."
+    "en": "New name (Tilestorm) and a new cover picture.",
+    "ar": "اسم جديد (تايل ستورم) وصورة غلاف جديدة."
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "released": "2026-12-02",
   "entry": "index.html",
   "status": "available",
